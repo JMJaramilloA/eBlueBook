@@ -62,3 +62,7 @@ input.ro{background:var(--acc2);font-weight:600}
 tr.bad td{color:#c0272d;font-weight:600}
 .inwrap select.pk{width:42%;flex:0 0 42%;min-width:0}.inwrap select.pk+input{min-width:0}
 .gap{height:10px}
+
+#brand{display:flex;align-items:center;gap:10px;font-size:16px;min-width:0}#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#brand .logo{height:44px;width:auto;background:#fff;border-radius:10px;padding:2px 6px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+header{padding:6px 16px}

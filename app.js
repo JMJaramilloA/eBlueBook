@@ -1,4 +1,4 @@
-/* EHB móvil — port de consulta del Electronic Handbook (datos de los .mdb originales) */
+/* eEHB — port de consulta del Electronic Handbook (datos de los .mdb originales) */
 (function () {
 'use strict';
 const D = window.EHB_DATA;                       // {nodes, tables, units, bases, conv, rtf, imgs}
@@ -21,12 +21,12 @@ const store = {
 };
 const S = { lang: store.get('lang', 'es'), sys: store.get('sys', 'us'), path: [] };
 const T = {
-  es: { title: 'EHB móvil', home: 'Inicio', lang: 'Idioma', us: 'US', si: 'Métrico', search: 'Buscar en la tabla…', rows: 'filas',
+  es: { title: 'eBlueBook-EHB móvil', home: 'Inicio', lang: 'Idioma', us: 'US', si: 'Métrico', search: 'Buscar en la tabla…', rows: 'filas',
     noimg: 'Sin imagen', soon: 'Calculadora aún no portada', soonTxt: 'Esta calculadora del programa original todavía no está disponible en esta versión. Las tablas y la ayuda de esta sección sí funcionan.',
     calc: 'Calculadora', result: 'Resultado', back: 'Atrás', help: 'Ayuda (texto original en inglés)', pend: 'pendiente',
     about: 'Datos tomados de los archivos eEHB20 (Main, Intl, User). Las fórmulas de las calculadoras portadas son las publicadas en las páginas de ayuda del propio programa.',
     from: 'De', to: 'A', value: 'Valor', type: 'Magnitud', empty: 'Sin datos', ready: 'Calculadoras disponibles', open: 'Abrir' },
-  en: { title: 'EHB mobile', home: 'Home', lang: 'Language', us: 'US', si: 'Metric', search: 'Search table…', rows: 'rows',
+  en: { title: 'eBlueBook-EHB mobile', home: 'Home', lang: 'Language', us: 'US', si: 'Metric', search: 'Search table…', rows: 'rows',
     noimg: 'No image', soon: 'Calculator not ported yet', soonTxt: 'This calculator from the original program is not available in this version yet. The tables and help pages of this section do work.',
     calc: 'Calculator', result: 'Result', back: 'Back', help: 'Help (original text)', pend: 'pending',
     about: 'Data taken from the eEHB20 files (Main, Intl, User). Ported calculators use the formulas published in the original help pages.',
@@ -1934,7 +1934,7 @@ function bar() {
   sys.textContent = S.sys === 'si' ? t('si') : t('us');
   lang.onclick = () => { S.lang = S.lang === 'es' ? 'en' : 'es'; store.set('lang', S.lang); document.documentElement.lang = S.lang; bar(); render(); };
   sys.onclick = () => { S.sys = S.sys === 'si' ? 'us' : 'si'; store.set('sys', S.sys); bar(); render(); };
-  $('#brand').textContent = t('title');
+  $('#brand span').textContent = t('title');
 }
 document.documentElement.lang = S.lang;
 bar(); route();
