@@ -44,3 +44,21 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--acc);font-weight:600;
 .soon{background:var(--acc2);border:1px dashed var(--acc);border-radius:var(--r);padding:12px 14px;color:var(--fg)}.soon strong{color:var(--warn)}
 .res dt.sub{grid-column:1/-1;margin-top:8px;font-weight:700;color:var(--fg);font-size:13px;text-transform:uppercase;letter-spacing:.4px}.res dd.sub{display:none}
 .note{font-size:13px;margin:10px 2px 0}
+.u{font-style:normal;color:var(--acc);cursor:help;border-bottom:1px dotted var(--acc);min-width:48px;padding:10px 4px;display:inline-block}
+.us{display:inline-block;min-width:56px}
+.tip{position:fixed;z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:8px 14px;min-width:150px;font-size:15px}
+.tip .th{font-weight:700;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}.tip div{padding:2px 0}.tip b{font-variant-numeric:tabular-nums}.tip span{color:var(--mut)}
+input.ro{background:var(--acc2);font-weight:600}
+.psel{display:grid;gap:10px}.have{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.psel>h3{margin-top:6px;color:var(--acc)}
+.sec2{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:10px;margin-bottom:10px}.sech{display:flex;justify-content:space-between;align-items:center}.sech h2{margin:0}
+.btn{border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:999px;padding:8px 16px;font:600 14px system-ui;min-height:40px}
+.btn:active{background:var(--acc2)}
+.msg{font-weight:700;margin-top:10px}.msg.ok{color:var(--ok)}.msg.bad{color:#c0392b}
+.have .note{margin:6px 0 0}
+
+.bpg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px;align-items:center;margin:6px 0}.bpg input{width:100%;min-width:0}.bpg .gl{grid-column:1/-1;font-weight:600;margin-top:8px}.bpg .bph{text-align:center;font-size:.9em;opacity:.85}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500}.chk input{width:auto}
+tr.bad td{color:#c0272d;font-weight:600}
+.inwrap select.pk{width:42%;flex:0 0 42%;min-width:0}.inwrap select.pk+input{min-width:0}
+.gap{height:10px}
