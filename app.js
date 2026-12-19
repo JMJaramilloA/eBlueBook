@@ -125,7 +125,7 @@ function render() {
   setTitle(cur);
   if (!cur) return home();
   node(cur, true);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); const sc = document.getElementById('scr'); if (sc) sc.scrollTop = 0;
 }
 
 function home() {
@@ -154,6 +154,7 @@ function node(n, top) {
       else { const g = el('div', { class: 'grid' }); ks.forEach(k => g.append(card(k, S.path.concat(k.id)))); box.append(g); }
     }
   } else box.append(leaf(n));
+  if (top && n.type === 0 && window.EHB_BANNERS && EHB_BANNERS[n.id]) box.append(el('img', { class: 'banner' + (n.id === 'CEM3' ? ' small' : ''), src: EHB_BANNERS[n.id], alt: nm(n) }));
   app.append(box);
 }
 function tabbed(box, n, ks) {
@@ -245,7 +246,7 @@ function field(id, label, unitUS, unitSI, def) {
 }
 /* cada calculadora: inputs [{id, es, en, us, si, def}], outputs fn(vals, sys) -> [{es,en,v,u,p}] */
 CALCS.CAP_PIPE_CAPACITY = CALCS.CAP_PIPE = {
-  es: 'Capacidad de tubería / hoyo', en: 'Pipe / hole capacity',
+  es: 'Capacidad de tubería / pozo abierto', en: 'Pipe / hole capacity',
   inputs: [
     { id: 'D', es: 'Diámetro interior (ID)', en: 'Inside diameter (ID)', us: 'in', si: 'mm', def: [4.276, 108.6] },
     { id: 'L', es: 'Longitud (opcional)', en: 'Length (optional)', us: 'ft', si: 'm', def: [1000, 300] }],
@@ -263,7 +264,7 @@ CALCS.CAP_PIPE_CAPACITY = CALCS.CAP_PIPE = {
 CALCS.CAP_ANNULAR_CAP_SINGLE = {
   es: 'Capacidad anular', en: 'Annular capacity',
   inputs: [
-    { id: 'D', es: 'ID del hoyo o tubo exterior (D)', en: 'ID of hole / outer pipe (D)', us: 'in', si: 'mm', def: [8.835, 224.4] },
+    { id: 'D', es: 'ID del pozo abierto o tubo exterior (D)', en: 'ID of hole / outer pipe (D)', us: 'in', si: 'mm', def: [8.835, 224.4] },
     { id: 'd', es: 'OD del tubo interior (d)', en: 'OD of inner pipe (d)', us: 'in', si: 'mm', def: [5, 127] },
     { id: 'L', es: 'Longitud (opcional)', en: 'Length (optional)', us: 'ft', si: 'm', def: [1000, 300] }],
   run: (v, si) => {
@@ -388,7 +389,7 @@ CALCS.CEM_HYDDIF = { auto: true, src: null,
 CALCS.CEM_TVAVCALC = { auto: true, src: null,
   es: 'Velocidad de fluido', en: 'Fluid velocity',
   inputs: [A('Q', 'Caudal', 'Flow rate', 'bbl/min', 'm³/min', 5),
-    A('D', 'Diámetro interior (tubería u hoyo)', 'Inside diameter (pipe or hole)', 'in', 'mm', 4.276),
+    A('D', 'Diámetro interior (tubería o pozo abierto)', 'Inside diameter (pipe or hole)', 'in', 'mm', 4.276),
     A('d', 'OD de la tubería interior (anular, opcional)', 'Inner pipe OD (annulus, optional)', 'in', 'mm', 0)],
   run: v => { const r = [], cap = 0.0009714 * v.D * v.D;
     r.push(H('Dentro de la tubería', 'Inside the pipe'), R('Velocidad', 'Velocity', v.Q / cap, 'ft/min', 'm/min', 1), R('Velocidad', 'Velocity', v.Q / cap / 60, 'ft/sec', 'm/sec', 2));
@@ -564,7 +565,7 @@ CALCS.FRAC_FS_PROPFILL = { auto: true, src: 'FRAC_FS_PROPFILL_RTF',
 
 CALCS.CAP_ANNULAR_CAP_MULTI = { auto: true, src: null,
   es: 'Capacidad anular múltiple', en: 'Multiple annular capacity',
-  inputs: [1, 2, 3].flatMap(i => [A('D' + i, `Sección ${i}: ID del hoyo o tubo exterior`, `Section ${i}: hole / outer pipe ID`, 'in', 'mm', i === 1 ? 8.835 : i === 2 ? 6.184 : 0),
+  inputs: [1, 2, 3].flatMap(i => [A('D' + i, `Sección ${i}: ID del pozo abierto o tubo exterior`, `Section ${i}: hole / outer pipe ID`, 'in', 'mm', i === 1 ? 8.835 : i === 2 ? 6.184 : 0),
     A('d' + i, `Sección ${i}: OD del tubo interior`, `Section ${i}: inner pipe OD`, 'in', 'mm', i === 1 ? 5 : i === 2 ? 4.5 : 0),
     A('L' + i, `Sección ${i}: longitud`, `Section ${i}: length`, 'ft', 'm', i === 1 ? 6000 : i === 2 ? 4000 : 0)]),
   run: v => { let tot = 0, len = 0; const r = [];
@@ -693,7 +694,7 @@ function unitEl(fam, unit, get, list) {
   b.addEventListener('mouseleave', () => { if (matchMedia('(hover:hover)').matches) closeTip(); });
   return b;
 }
-const PTYPES = [[0, 'Hoyo abierto (Open Hole)', 'Open Hole'], [1, 'Casing', 'Casing'], [2, 'Tubing', 'Tubing'], [4, 'Drill Pipe', 'Drill Pipe'], [3, 'Tubería flexible (Coiled Tubing)', 'Coiled Tubing'], [5, 'Treating Iron', 'Treating Iron']];
+const PTYPES = [[0, 'Pozo Abierto (Open Hole)', 'Open Hole'], [1, 'Casing', 'Casing'], [2, 'Tubing', 'Tubing'], [4, 'Drill Pipe', 'Drill Pipe'], [3, 'Tubería flexible (Coiled Tubing)', 'Coiled Tubing'], [5, 'Treating Iron', 'Treating Iron']];
 const CAPIDX = new Map();
 for (const r of D.cap || []) {
   if (!CAPIDX.has(r[0])) CAPIDX.set(r[0], new Map());
@@ -765,7 +766,7 @@ function pipeSel({ types, onchange, init = {}, none, title, editId, typeLabel })
   selSub.addEventListener('change', chg);
   if (init.type != null && [...selType.options].some(o => o.value == init.type)) selType.value = init.type;
   fillSize(); fillSub(); fillId();
-  const root = el('div', { class: 'psel' }, title ? el('h3', {}, title) : null, lab(typeLabel ? (es ? typeLabel[0] : typeLabel[1]) : (es ? 'Tubería / Hoyo' : 'Pipe / OH'), selType), sizeRow, subRow, idRow);
+  const root = el('div', { class: 'psel' }, title ? el('h3', {}, title) : null, lab(typeLabel ? (es ? typeLabel[0] : typeLabel[1]) : (es ? 'Tubería / Pozo Abierto' : 'Pipe / OH'), selType), sizeRow, subRow, idRow);
   return { root, get };
 }
 
@@ -826,7 +827,7 @@ CAPUI.CAP_PIPE_CAPACITY = () => {
 CAPUI.CAP_ANNULAR_CAP_SINGLE = () => {
   const es = S.lang === 'es'; let rs;
   const ch = () => rs && rs.refresh();
-  const po = pipeSel({ types: [0, 1, 2, 4, 3, 5], init: { type: 1, size: 9.625 }, onchange: ch, title: es ? 'Exterior (hoyo o tubería)' : 'Outer (hole or pipe)' });
+  const po = pipeSel({ types: [0, 1, 2, 4, 3, 5], init: { type: 1, size: 9.625 }, onchange: ch, title: es ? 'Exterior (pozo abierto o tubería)' : 'Outer (hole or pipe)' });
   const pi = pipeSel({ types: [1, 2, 4, 3, 5], init: { type: 4, size: 5 }, onchange: ch, title: es ? 'Interior (tubería)' : 'Inner (pipe)' });
   const note = el('p', { class: 'muted note' });
   rs = haveBlock(() => { const a = po.get(), b = pi.get(); if (!a.ok || !b.ok) return NaN; const c = (a.id * a.id - b.od * b.od) * K1029; note.textContent = c > 0 ? '' : (es ? 'El tubo interior no cabe en el exterior.' : 'Inner pipe does not fit in the outer.'); return c > 0 ? c : NaN; });
@@ -929,8 +930,23 @@ function ctWidget(kind) {
   const wtU = el('span', { class: 'us' }, lenU(() => cvl(cur()[1]))); selWT.addEventListener('change', () => wtU.replaceChildren(lenU(() => cvl(cur()[1]))));
   selOD.addEventListener('change', () => wtU.replaceChildren(lenU(() => cvl(cur()[1]))));
   const odU = el('span', { class: 'us' }, lenU(() => cvl(+selOD.value)));
-  return el('div', { class: 'calc' }, lab('OD', selOD, odU), lab(es ? 'Espesor de pared' : 'Wall thickness', selWT, wtU), el('div', { class: 'have' }, rowsEl));
+  let airBlock = [];
+  if (kind === 'dim') {
+    const dep = numField('Profundidad', 'Depth', 'len', 'ft', 'm', 10000, () => upW());
+    const air = numField('Peso en el aire', 'Weight in air', 'force', 'lbf', 'N', 0, null, { ro: true, p: 1 });
+    const upW = () => { const r = cur(); air.set(r ? r[3] * dep.get() : 0); };
+    selOD.addEventListener('change', upW); selWT.addEventListener('change', upW); upW();
+    airBlock = [dep.row, air.row];
+  }
+  return el('div', { class: 'calc' }, lab('OD', selOD, odU), lab(es ? 'Espesor de pared' : 'Wall thickness', selWT, wtU), el('div', { class: 'have' }, rowsEl, airBlock));
 }
+
+/* Calculadora: peso de la tubería flexible en el aire */
+CAPUI.DIMS_CTW = () => {
+  const es = S.lang === 'es';
+  const w = ctWidget('dim');
+  return el('div', {}, w, el('p', { class: 'muted note' }, es ? 'Peso en el aire = peso calculado (lb/ft) × profundidad. No incluye fluido ni flotación.' : 'Weight in air = calculated weight (lb/ft) × depth. Excludes fluid and buoyancy.'));
+};
 CAPUI.DISPCTDIM = () => ctWidget('dim');
 CAPUI.DISPCTEX = () => ctWidget('ex');
 CAPUI.DISPCTMETL = () => ctWidget('md');
@@ -1241,12 +1257,16 @@ CAPUI.CEM_FUFDST = () => {
   const es = S.lang === 'es', si = S.sys === 'si';
   let res;
   const p = pipeSel({ types: [1, 2, 4, 3], init: { type: 3, size: 1.5, sub: 0.134 }, editId: true, onchange: () => res && res() });
-  const depth = numField('Profundidad', 'Depth', 'len', 'ft', 'm', 1000, () => res && res()), flt = numField('Flotador más profundo', 'Deepest float', 'len', 'ft', 'm', 1000, () => res && res());
+  const auto = () => { pd.set(0.433 / 8.3454 * ra.get() * depth.get()); }, depth = numField('Profundidad', 'Depth', 'len', 'ft', 'm', 1000, () => { auto(); res && res(); }), flt = numField('Flotador más profundo', 'Deepest float', 'len', 'ft', 'm', 1000, () => res && res());
   const rho = numField('Fluido de desplazamiento', 'Displacement fluid', 'dens', 'lb/gal', 'kg/m³', 8.34, () => res && res());
   const mode = el('select', {}, el('option', { value: 'b' }, es ? 'Mejor caso (estático): cabeza hidrostática (anular)' : 'Best case (static): hyd. head (annular)'), el('option', { value: 'w' }, es ? 'Peor caso (bombeando)' : 'Worst case (while pumping)'));
-  const pd = numField('Presión a la profundidad', 'at depth', 'press', 'psi', 'kPa', 415, () => res && res());
+  const ra = numField('Densidad del fluido anular', 'Annular fluid density', 'dens', 'lb/gal', 'kg/m³', 8.34, () => { auto(); res && res(); });
+  const pd = numField('Presión hidrostática a la profundidad (calculada; editable)', 'Hydrostatic pressure at depth (calculated; editable)', 'press', 'psi', 'kPa', 0.433 / 8.3454 * 8.34 * 1000, () => res && res());
   const fd = numField('Fuerza hacia abajo', 'Force down', 'force', 'lbf', 'N', 0, null, { ro: true, p: 2 }), fu = numField('Fuerza hacia arriba', 'Force up', 'force', 'lbf', 'N', 0, null, { ro: true, p: 2 }), fn = numField('Fuerza neta', 'Net force', 'force', 'lbf', 'N', 0, null, { ro: true, p: 2 });
   const msg = el('p', { class: 'note msg' });
+  const wair = numField('Peso de la tubería en el aire (sin fluido, hasta el flotador)', 'Pipe weight in air (no fluid, to float depth)', 'force', 'lbf', 'N', 0, null, { ro: true, p: 2 }),
+    wfl = numField('Peso agregado por el fluido interior', 'Weight added by inside fluid', 'force', 'lbf', 'N', 0, null, { ro: true, p: 2 }),
+    wpc = numField('Incremento por el fluido', 'Increase due to fluid', null, '%', '%', 0, null, { ro: true, p: 1 });
   res = () => {
     const g = p.get(); if (!g.ok) return;
     const W = g.w || 0, id = g.id, od = g.od, L = depth.get(), Lf = flt.get(), P = pd.get();
@@ -1255,14 +1275,15 @@ CAPUI.CEM_FUFDST = () => {
     const up = mode.value === 'w' ? 1.0 * L * Aod : P * Am + (L ? P / L * Lf * Aid : 0);
     const net = down - up;
     fd.set(down); fu.set(up); fn.set(net);
-    pd.row.style.display = mode.value === 'w' ? 'none' : '';
+    const wa = W * Lf, wf = down - wa; wair.set(wa); wfl.set(wf); wpc.set(wa ? wf / wa * 100 : 0);
+    pd.row.style.display = ra.row.style.display = mode.value === 'w' ? 'none' : '';
     msg.textContent = Math.abs(net) < 0.5 ? (es ? 'Fuerza neta equilibrada: puede no ser necesario asegurar el casing' : 'Net force balanced - securing of casing may not be required')
       : net > 0 ? (es ? 'Fuerza neta hacia abajo: puede no ser necesario asegurar el casing' : 'Net force down - securing of casing may not be required') : (es ? 'Fuerza neta hacia arriba: el casing debe asegurarse' : 'Net force up - casing must be secured');
     msg.className = 'note msg ' + (net < -0.5 ? 'bad' : 'ok');
   };
   mode.addEventListener('change', res);
   const t1 = el('div', { class: 'calc' }, p.root, el('div', { class: 'have' }, depth.row, flt.row));
-  const t2 = el('div', { class: 'calc' }, rho.row, el('label', {}, el('span', {}, es ? 'Caso de cálculo' : 'Calc mode'), mode), pd.row, el('div', { class: 'have' }, fd.row, fu.row, fn.row, msg));
+  const t2 = el('div', { class: 'calc' }, rho.row, el('label', {}, el('span', {}, es ? 'Caso de cálculo' : 'Calc mode'), mode), ra.row, pd.row, el('div', { class: 'have' }, wair.row, wfl.row, wpc.row, fd.row, fu.row, fn.row, msg));
   res();
   return segTabs([[es ? 'Tubería' : 'Pipe', t1], [es ? 'Fuerza' : 'Force', t2]], 'fufd');
 };
@@ -1328,7 +1349,7 @@ CAPUI.CEM_BPCALC = () => {
     .map(([g, od, id, d]) => ({ g, od: g === 'ws' ? numCell('len', 'in', 'mm', od, onWell) : null, id: numCell('len', 'in', 'mm', id, onWell), d: numCell('len', 'ft', 'm', d, onWell) }));
   const head = (t, fam, u, us) => el('div', { class: 'bph' }, t + ' ', unitEl(fam, si ? us : u, () => 1, ['in', 'ft', 'mm', 'cm', 'm']));
   const grid = el('div', { class: 'bpg' }, head('OD', 'len', 'in', 'mm'), head('ID', 'len', 'in', 'mm'), head(es ? 'Prof.' : 'Depth', 'len', 'ft', 'm'));
-  const grp = { ws: es ? 'Sarta de trabajo (Workstring)' : 'Workstring', cs: 'Casing', oh: es ? 'Hoyo abierto (Open Hole)' : 'Open Hole' };
+  const grp = { ws: es ? 'Sarta de trabajo (Workstring)' : 'Workstring', cs: 'Casing', oh: es ? 'Pozo Abierto (Open Hole)' : 'Open Hole' };
   let last = null;
   for (const r of R_) {
     if (r.g !== last) { grid.append(el('div', { class: 'gl' }, grp[r.g])); last = r.g; }
@@ -1391,7 +1412,7 @@ CAPUI.CEM_TVAVCALC = () => {
   fb = flowBlock(() => { const g = p1.get(); return g.ok ? Math.PI / 4 * g.id * g.id : 0; });
   const tub = el('div', { class: 'calc' }, p1.root, ...fb.nodes);
   let fb2;
-  const p2 = pipeSel({ types: all, init: { type: 4, size: 5.5625, sub: 19 }, editId: true, typeLabel: ['Tubería exterior / Hoyo', 'Outer Pipe / OH'], onchange: () => fb2 && fb2.upd() });
+  const p2 = pipeSel({ types: all, init: { type: 4, size: 5.5625, sub: 19 }, editId: true, typeLabel: ['Tubería exterior / Pozo Abierto', 'Outer Pipe / OH'], onchange: () => fb2 && fb2.upd() });
   const inner = [1, 2, 4, 3, 5];
   const selT = el('select', {}, PTYPES.filter(p => inner.includes(p[0])).map(p => el('option', { value: p[0] }, es ? p[1] : p[2]))), selS = el('select');
   selT.value = 2;
@@ -1545,20 +1566,22 @@ CAPUI.ACID_CALCStrong = () => {
   const vsIn = numField('Volumen fuerte', 'Volume Strong', 'vol', 'gal', 'm³', 500, () => calc(), { sg: 7 }), vsOut = roF('Volumen fuerte', 'Volume Strong', 'vol', 'gal', 'm³', { sg: 7 });
   const vdIn = numField('Volumen diluido', 'Volume Dilute', 'vol', 'gal', 'm³', 1000, () => calc(), { sg: 7 }), vdOut = roF('Volumen diluido', 'Volume Dilute', 'vol', 'gal', 'm³', { sg: 7 });
   const wat = roF('Agua requerida', 'Required Water', 'vol', 'gal', 'm³', { sg: 7 });
-  const add = [1, 2, 3, 4].map(i => ({ g: numField('Aditivo ' + i, 'Additive ' + i, null, 'gpt', 'L/m³', 0, () => calc()), v: roF('Volumen requerido', 'Required Volume', 'vol', 'gal', 'm³', { sg: 6 }) }));
+  const add = [1, 2, 3, 4, 5, 6, 7].map(i => ({ g: numField('Aditivo ' + i, 'Additive ' + i, null, 'gpt', 'L/m³', 0, () => calc()), v: roF('Volumen requerido', 'Required Volume', 'vol', 'gal', 'm³', { sg: 6 }) }));
+  const addTot = roF('Volumen total de aditivos', 'Total additive volume', 'vol', 'gal', 'm³', { sg: 6 });
   let Vd = 0;
   calc = () => {
     const a = mode.value === 'a', As = St.pct.get(), Ad = Dl.pct.get(), sgs = St.sg.get(), sgd = Dl.sg.get();
     vsIn.row.style.display = a ? 'none' : ''; vsOut.row.style.display = a ? '' : 'none'; vdIn.row.style.display = a ? '' : 'none'; vdOut.row.style.display = a ? 'none' : '';
     let Vs, V;
     if (a) { V = vdIn.get(); Vs = V * Ad * sgd / (As * sgs); vsOut.set(Vs); } else { Vs = vsIn.get(); V = Vs * As * sgs / (Ad * sgd); vdOut.set(V); }
-    wat.set(V - Vs); Vd = V;
-    add.forEach(x => x.v.set(x.g.get() * V / 1000));
+    const av = add.map(x => x.g.get() * V / 1000); add.forEach((x, i) => x.v.set(av[i]));
+    const at = av.reduce((p, q) => p + q, 0); addTot.set(at);
+    wat.set(V - Vs - at); Vd = V;
   };
   mode.addEventListener('change', calc); calc();
   const t1 = el('div', { class: 'calc' }, lab(es ? 'Resolver para' : 'Solve For', mode), el('div', { class: 'have' }, wat.row, vsOut.row), vsIn.row, ...St.nodes);
   const t2 = el('div', { class: 'calc' }, Dl.chkRow, vdIn.row, vdOut.row, Dl.pct.row, Dl.sg.row, Dl.be.row);
-  const t3 = el('div', { class: 'calc' }, ...add.flatMap(x => [x.g.row, x.v.row]));
+  const t3 = el('div', { class: 'calc' }, el('p', { class: 'muted note' }, es ? 'El volumen de aditivos se descuenta del agua requerida.' : 'Additive volume is subtracted from the required water.'), ...add.flatMap(x => [x.g.row, x.v.row]), addTot.row);
   return segTabs([['Strong', t1], ['Dilute', t2], ['Additives', t3]], 'acd');
 };
 CAPUI.ACID_CALCIncrease = () => {
@@ -1641,9 +1664,11 @@ const AVK = 8.3454;
 /* lista desplegable + opción "Other" (valor manual) */
 function pickOther(es_, en_, fam, uu, us, values, def, onchange, opts = {}) {
   const es = S.lang === 'es', si = S.sys === 'si', f = FAM[fam], k = si && f ? f[uu] / f[us] : 1;
-  const vals = [...new Set(values.map(v => +(+v).toFixed(5)))].sort((a, b) => a - b);
+  const norm = vs => [...new Set(vs.map(v => +(+v).toFixed(5)))].sort((a, b) => a - b);
+  let vals = norm(values);
   const txt = v => fam ? fmtRaw(v * k, si ? 2 : 4) : String(v);
-  const sel = el('select', { class: 'pk' }, vals.map((v, i) => el('option', { value: i }, txt(v))), el('option', { value: 'o' }, 'Other'));
+  const mkOpts = () => [...vals.map((v, i) => el('option', { value: i }, txt(v))), el('option', { value: 'o' }, 'Other')];
+  const sel = el('select', { class: 'pk' }, mkOpts());
   const nf = numField(es_, en_, fam, uu, us, def, () => onchange && onchange(), opts);
   nf.inp.parentNode.insertBefore(sel, nf.inp);
   const lock = o => { nf.inp.readOnly = !o; nf.inp.classList.toggle('ro', !o); nf.inp.tabIndex = o ? 0 : -1; };
@@ -1651,7 +1676,11 @@ function pickOther(es_, en_, fam, uu, us, values, def, onchange, opts = {}) {
   const set = v => { const i = find(v); sel.value = i >= 0 ? String(i) : 'o'; lock(i < 0); nf.set(v); };
   sel.addEventListener('change', () => { if (sel.value === 'o') { lock(true); nf.inp.focus(); nf.inp.select && nf.inp.select(); } else { nf.set(vals[+sel.value]); lock(false); } onchange && onchange(); });
   set(def);
-  return { get: nf.get, set, sel, inp: nf.inp, row: nf.row };
+  // reemplaza la lista de valores; si el valor actual no está, pasa al primero (pick) o queda en Other
+  const setValues = (vs, pick) => { const cur = nf.get(), was = sel.value; vals = norm(vs); sel.replaceChildren(...mkOpts());
+    if (was === 'o' && !pick) { set(cur); return; }
+    if (find(cur) >= 0) set(cur); else if (pick && vals.length) set(vals[0]); else set(cur); };
+  return { get: nf.get, set, sel, inp: nf.inp, row: nf.row, setValues };
 }
 const SGLIST = () => D.tables.PROP_CAT.rows.map(r => r[2]);
 const sgPick = (es_, en_, def, onchange) => pickOther(es_, en_, null, 'SG', 'SG', SGLIST(), def, onchange, { sg: 7 });
@@ -1868,13 +1897,24 @@ cem('COIL_REEL_TABLE', [LC(0, 'OD de la tubería', 'Tubing OD', { sort: true, tr
   [LC(6, 'Peso adicional est. para embalaje', "Est Add'l Wt for Crate", { tr: 1 }), LC(7, 'Capacidad del carrete', 'Spool Capacity', { tu: true }), LC(8, 'Peso (incl. carrete)', 'Weight (Inc. Spool)', { tu: true })]);
 CAPUI.COIL_REEL_C = () => {
   const L = {};
-  const upd = from => { if (from === 'A1' || from === 'B') L.A.set(Math.max((L.A1.get() - L.B.get()) / 2, 0)); else if (from === 'A') L.A1.set(L.B.get() + 2 * L.A.get());
+  const RT = (D.tables.COIL_REEL_TABLE || { rows: [] }).rows;
+  const eq = (a, b) => Math.abs(a - b) < 1e-6;
+  // filas posibles según lo ya elegido de la lista (Other = sin filtro)
+  const cands = () => { let r = RT; if (L.A1.sel.value !== 'o') r = r.filter(x => eq(x[1], L.A1.get())); if (L.B && L.B.sel.value !== 'o') r = r.filter(x => eq(x[4], L.B.get())); return r; };
+  const fillB = pick => { const r = L.A1.sel.value !== 'o' ? RT.filter(x => eq(x[1], L.A1.get())) : RT; L.B.setValues(r.map(x => x[4]).filter(x => x > 0), pick); };
+  const fillC = pick => { L.C.setValues(cands().map(x => x[3]).filter(x => x > 0), pick); };
+  const calc = () => { L.A.set(Math.max((L.A1.get() - L.B.get()) / 2, 0));
     const A = L.A.get(), B = L.B.get(), C = L.C.get(), D = L.D.get(), E = L.E.get(), n = D > 0 ? Math.floor((A - E) / D + 1e-9) : 0, w = D > 0 ? Math.floor(C / D + 1e-9) : 0;
     L.out.set(Math.max(n, 0) * w * Math.PI * (B + D * n) / 12); };
-  const mk = (k, e, n, d) => (L[k] = numField(e, n, 'len', 'in', 'mm', d, () => upd(k), { sg: 8 }));
-  mk('A1', 'OD del carrete, A1', 'Spool OD, A1', 90); mk('A', 'Altura de brida, A', 'Flange Height, A', 21); mk('B', 'Diámetro del núcleo, B', 'Core Diameter, B', 48); mk('C', 'Ancho interior, C', 'Inside Width, C', 48); mk('D', 'Diámetro de la TF (CT), D', 'CT Diameter, D', 1.25); mk('E', 'Espacio libre (Freeboard), E', 'Freeboard, E', 2);
-  L.out = roF('Longitud de TF (CT)', 'CT Length', 'len', 'ft', 'm', { p: 3 }); upd();
-  return el('div', { class: 'calc' }, L.A1.row, L.A.row, L.B.row, L.C.row, L.D.row, L.E.row, L.out.row);
+  const num = (k, e, n, d) => (L[k] = numField(e, n, 'len', 'in', 'mm', d, calc, { sg: 8 }));
+  L.A1 = pickOther('OD del carrete, A1', 'Spool OD, A1', 'len', 'in', 'mm', RT.map(x => x[1]), 135, () => { fillB(true); fillC(true); calc(); }, { sg: 8 });
+  L.B = pickOther('Diámetro del núcleo, B', 'Core Diameter, B', 'len', 'in', 'mm', RT.map(x => x[4]), 95, () => { fillC(true); calc(); }, { sg: 8 });
+  L.C = pickOther('Ancho interior, C', 'Inside Width, C', 'len', 'in', 'mm', RT.map(x => x[3]), 60, calc, { sg: 8 });
+  L.A = roF('Altura de brida, A = (A1 − B) ÷ 2', 'Flange Height, A = (A1 − B) ÷ 2', 'len', 'in', 'mm', { sg: 8 });
+  L.D = pickOther('Diámetro de la TF (CT), D', 'CT Diameter, D', 'len', 'in', 'mm', (D.ct || []).map(r => r[0]), 1.25, calc, { sg: 8 }); num('E', 'Espacio libre (Freeboard), E', 'Freeboard, E', 2);
+  L.out = roF('Longitud de TF (CT)', 'CT Length', 'len', 'ft', 'm', { p: 3 });
+  fillB(true); fillC(true); calc();
+  return el('div', { class: 'calc' }, L.A1.row, L.B.row, L.C.row, L.A.row, L.D.row, L.E.row, L.out.row);
 };
 CAPUI.COIL_GOOSECALC = () => {
   const c = numField('Ancho del arco, C', 'Arc Width, C', 'len', 'in', 'mm', 109, () => u(), { sg: 8 }), h = numField('Altura del arco, h', 'Arc Height, h', 'len', 'in', 'mm', 50, () => u(), { sg: 8 }), r = roF('Radio, R', 'Radius, R', 'len', 'in', 'mm', { p: 4 });
@@ -1935,8 +1975,11 @@ function bar() {
   lang.onclick = () => { S.lang = S.lang === 'es' ? 'en' : 'es'; store.set('lang', S.lang); document.documentElement.lang = S.lang; bar(); render(); };
   sys.onclick = () => { S.sys = S.sys === 'si' ? 'us' : 'si'; store.set('sys', S.sys); bar(); render(); };
   $('#brand span').textContent = t('title');
+  const pb = $('#palm'); pb.setAttribute('aria-pressed', S.palm); pb.title = S.palm ? 'Palm: ON' : 'Palm: OFF';
+  pb.onclick = () => { S.palm = !S.palm; store.set('palm', S.palm ? '1' : '0'); document.documentElement.classList.toggle('palm', S.palm); bar(); };
 }
 document.documentElement.lang = S.lang;
+{ const v = store.get('palm'); S.palm = v == null ? matchMedia('(min-width:760px)').matches : v === '1'; document.documentElement.classList.toggle('palm', S.palm); }
 bar(); route();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
